@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratik Godbole | Software Test Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080a0e;
+    --bg2: #0e1117;
+    --bg3: #141820;
+    --surface: #1a1f2b;
+    --border: #252b38;
+    --accent: #00e5a0;
+    --accent2: #3d9aff;
+    --accent3: #ff6b6b;
+    --text: #dde1ed;
+    --muted: #6b7494;
+    --head: 'Syne', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(8,10,14,0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,229,160,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(61,154,255,0.05) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block; width: 28px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--head);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-role {
+    font-family: var(--head);
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-bottom: 2.8rem;
+  }
+
+  .stat-num {
+    font-family: var(--head);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    padding: 0.75rem 1.8rem;
+    background: var(--accent);
+    color: #080a0e;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-outline {
+    padding: 0.75rem 1.8rem;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 60px; height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--head);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .contact-list { margin-top: 1.5rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+  .contact-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+  .contact-item a { color: var(--accent2); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-cat {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag {
+    padding: 0.25rem 0.65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.72rem;
+    color: var(--text);
+    letter-spacing: 0.03em;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .tag:hover { background: rgba(0,229,160,0.08); border-color: var(--accent); color: var(--accent); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg2); }
+
+  .timeline { position: relative; padding-left: 2rem; }
+
+  .timeline::before {
+    content: '';
+    position: absolute; top: 0; left: 0; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 3rem 2.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -2rem; top: 6px;
+    width: 10px; height: 10px;
+    background: var(--bg2);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline-date {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-title {
+    font-family: var(--head);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-size: 0.82rem;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+    letter-spacing: 0.03em;
+  }
+
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    padding: 0.25rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .timeline-bullets li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute; bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle at bottom right, rgba(0,229,160,0.07), transparent);
+    pointer-events: none;
+  }
+
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+  .project-num {
+    font-family: var(--head);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.05em;
+  }
+
+  .project-title {
+    font-family: var(--head);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+
+  .project-client {
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--bg2); }
+
+  .cert-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .cert-item {
+    display: flex; align-items: center; gap: 1.5rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+    transition: border-color 0.25s;
+  }
+
+  .cert-item:hover { border-color: var(--accent); }
+
+  .cert-icon {
+    width: 42px; height: 42px;
+    background: rgba(0,229,160,0.1);
+    border: 1px solid rgba(0,229,160,0.25);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    color: var(--accent);
+  }
+
+  .cert-title {
+    font-family: var(--head);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .cert-issuer {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-name {
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── GLOW CURSOR EFFECT ── */
+  .cursor-glow {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,229,160,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s;
+    z-index: 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">PG.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+  </ul>
+  <a href="mailto:pratikgodbole1117@gmail.com" class="btn-primary" style="font-size:0.72rem;padding:0.55rem 1.2rem;">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-tag">Available for opportunities</div>
+  <h1>Pratik<br><span>Godbole</span></h1>
+  <div class="hero-role">Software Test Engineer · QA Specialist</div>
+  <p class="hero-desc">
+    2.7+ years breaking things so your users don't have to. Specializing in Manual &amp; Automation Testing, API Testing, and building robust QA frameworks that ship reliable software.
+  </p>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">2.7+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div>
+      <div class="stat-num">4</div>
+      <div class="stat-label">Companies</div>
+    </div>
+    <div>
+      <div class="stat-num">95%</div>
+      <div class="stat-label">Defect Prevention</div>
+    </div>
+    <div>
+      <div class="stat-num">30%</div>
+      <div class="stat-label">Test Cycle Reduction</div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a href="#experience" class="btn-primary">View Experience</a>
+    <a href="mailto:pratikgodbole1117@gmail.com" class="btn-outline">Get In Touch</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">The Bug Hunter.</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I'm a <strong>Software Test Engineer</strong> with a B.E. in Electronics from Terna Engineering College (Mumbai University, 2021). With 2.7+ years of hands-on experience across fintech, edtech, and enterprise platforms, I've built a reputation for thorough test coverage and measurable quality improvements.
+      </p>
+      <p>
+        My toolkit spans <strong>Selenium, Java, Python, Postman, RestAssured, JMeter</strong> and more — enabling me to tackle everything from manual exploratory testing to full automation frameworks. I've worked within Agile/Scrum teams and have a strong track record of reducing defect rates and accelerating release cycles.
+      </p>
+      <p>
+        Currently working as <strong>Analyst QA &amp; Testing at Winsoft Technologies</strong>, Mumbai, delivering quality assurance for enterprise-level banking and insurance systems.
+      </p>
+    </div>
+    <div>
+      <div class="contact-list">
+        <div class="contact-item"><span class="contact-dot"></span>pratikgodbole1117@gmail.com</div>
+        <div class="contact-item"><span class="contact-dot"></span>+91 9766060301</div>
+        <div class="contact-item"><span class="contact-dot"></span>Dombivli (West), Mumbai 421201</div>
+        <div class="contact-item"><span class="contact-dot"></span><a href="https://www.linkedin.com/in/pratik-godbole-204480201" target="_blank">linkedin.com/in/pratik-godbole-204480201</a></div>
+        <div class="contact-item"><span class="contact-dot"></span>B.E. Electronics · Mumbai University · 2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Arsenal</div>
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-cat">Languages</div>
+      <div class="skill-tags">
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Test Automation</div>
+      <div class="skill-tags">
+        <span class="tag">Selenium</span>
+        <span class="tag">pytest</span>
+        <span class="tag">Cucumber</span>
+        <span class="tag">BDD</span>
+        <span class="tag">Data-Driven Framework</span>
+        <span class="tag">RestAssured</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">API & Performance</div>
+      <div class="skill-tags">
+        <span class="tag">Postman</span>
+        <span class="tag">API Testing</span>
+        <span class="tag">JMeter</span>
+        <span class="tag">Burp Suite</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">DevOps & Tools</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">Maven</span>
+        <span class="tag">Jira</span>
+        <span class="tag">Bug Reporting</span>
+        <span class="tag">AWS</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Methodologies</div>
+      <div class="skill-tags">
+        <span class="tag">Agile</span>
+        <span class="tag">Scrum</span>
+        <span class="tag">Manual Testing</span>
+        <span class="tag">Regression Testing</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Communication</span>
+        <span class="tag">Time Management</span>
+        <span class="tag">Attention to Detail</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career Timeline</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">April 2025 – Present</div>
+      <div class="timeline-title">Analyst QA and Testing</div>
+      <div class="timeline-company">Winsoft Technologies · Mumbai, Maharashtra</div>
+      <ul class="timeline-bullets">
+        <li>Executed comprehensive QA protocols, reducing defect rates by ~25% within the first six months.</li>
+        <li>Collaborated on automated testing scripts, cutting testing cycle time by 30% and improving release efficiency.</li>
+        <li>Analyzed test results to drive a 15% increase in overall product quality and customer satisfaction metrics.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">July 2024 – April 2025</div>
+      <div class="timeline-title">Software Testing Engineer</div>
+      <div class="timeline-company">Edulab India · Mumbai, Maharashtra</div>
+      <ul class="timeline-bullets">
+        <li>Executed software testing strategies for edtech platforms, enhancing reliability and user experience.</li>
+        <li>Implemented automated testing frameworks, reducing manual testing time by ~30% and accelerating releases.</li>
+        <li>Delivered high-quality solutions within an Agile framework; improved defect detection rates by 20%.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Sep 2022 – Sep 2023</div>
+      <div class="timeline-title">Software Tester</div>
+      <div class="timeline-company">Contexio LLP · Navi Mumbai, Maharashtra</div>
+      <ul class="timeline-bullets">
+        <li>Managed test execution and defect reporting via JIRA, increasing defect tracking efficiency by 30%.</li>
+        <li>Improved issue closure rate by 25% through cross-functional collaboration and actionable feedback.</li>
+        <li>Reduced post-release defects by 15% via rigorous requirement analysis and test coverage planning.</li>
+        <li>Prevented over 95% of potential defects through comprehensive regression testing.</li>
+        <li>Increased testing team productivity by 20% via continuous improvement initiatives.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">May 2022 – Aug 2022</div>
+      <div class="timeline-title">Web Analyst</div>
+      <div class="timeline-company">Contexio LLP · Navi Mumbai, Maharashtra</div>
+      <ul class="timeline-bullets">
+        <li>Developed web scraping scripts and crawled data using AWS (Amazon Workspace) instances.</li>
+        <li>Debugged scripts, analyzed website source code, and built data processing pipelines.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Nov 2021 – April 2022</div>
+      <div class="timeline-title">Research Analyst</div>
+      <div class="timeline-company">Contexio LLP · Navi Mumbai, Maharashtra</div>
+      <ul class="timeline-bullets">
+        <li>Gathered, organized, and analyzed information for research purposes, including Walmart Project operations.</li>
+        <li>Skilled in data management, data analysis, and data interpretation.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Key Projects</div>
+  <h2 class="section-title">What I've Tested</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-client">Client – HDFC Bank</div>
+      <div class="project-title">IRDAI – Insurance Agent Onboarding</div>
+      <p class="project-desc">Tested training and onboarding modules for insurance agents, ensuring accurate data flows, form validations, and regulatory compliance for HDFC's insurance platform.</p>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-client">Client – HDFC Sales</div>
+      <div class="project-title">Agile Insurance System – Data Masking</div>
+      <p class="project-desc">Verified enhancement allowing data masking of sensitive fields — Bank Account Number, Mobile Number, DOB, and Credit Card Number — ensuring PII protection across the insurance system.</p>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-client">Client – HDFC Bank</div>
+      <div class="project-title">GST Reporting System</div>
+      <p class="project-desc">Enterprise-level GST Reporting System handling GST master data uploads, transaction file processing, credit note generation, and scheduler jobs. Currently in progress with full end-to-end QA coverage.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title">Certifications</h2>
+  <div class="cert-list">
+    <div class="cert-item reveal">
+      <div class="cert-icon">✦</div>
+      <div>
+        <div class="cert-title">Automation Test Engineer</div>
+        <div class="cert-issuer">Issued by ExcelR</div>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div class="cert-icon">✦</div>
+      <div>
+        <div class="cert-title">Agile and Scrum Fundamentals with Jira</div>
+        <div class="cert-issuer">Professional Certification</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Pratik Godbole</div>
+  <div class="footer-links">
+    <a href="mailto:pratikgodbole1117@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/pratik-godbole-204480201" target="_blank">LinkedIn</a>
+    <a href="tel:+919766060301">Phone</a>
+  </div>
+  <div class="footer-copy">© 2025 Pratik Godbole</div>
+</footer>
+
+<script>
+  // Cursor glow
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
